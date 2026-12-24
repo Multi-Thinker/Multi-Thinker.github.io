@@ -1,0 +1,1 @@
+{"name":"talha-habib-site","private":true,"type":"module","scripts":{"build":"node build.mjs && python3 tools/og.py","preview":"python3 -m http.server 8080 --directory dist","test":"node tools/verify.mjs"}}

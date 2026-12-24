@@ -1,0 +1,42 @@
+<div id="th-console">
+  <div class="th-site">
+    <header class="th-header">
+      <button type="button" class="th-brand cursor-interaction" data-section="about">Talha Habib<span>_</span></button>
+      <div class="th-head-actions"><button class="th-terminal-button cursor-interaction" type="button" aria-label="Open terminal"><span>&gt;_ Terminal</span></button><button class="th-hire cursor-interaction" data-section="hire" type="button"><span>Hire me ↗</span></button></div>
+    </header>
+    <div class="th-stage">
+      <canvas role="img" aria-label="Point-cloud portrait of Talha Habib that morphs into interactive engineering illustrations as sections are selected" width="726" height="503"></canvas>
+      <nav class="th-pills" aria-label="Explore site">
+        <button type="button" class="th-pill cursor-interaction" data-section="about" aria-pressed="true" aria-label="About me"><span>About me</span></button>
+        <button type="button" class="th-pill cursor-interaction" data-section="work" aria-pressed="false" aria-label="Work"><span>Work</span></button>
+        <button type="button" class="th-pill cursor-interaction" data-section="lab" aria-pressed="false" aria-label="Lab"><span>Lab</span></button>
+        <button type="button" class="th-pill cursor-interaction" data-section="playbook" aria-pressed="false" aria-label="Playbook"><span>Playbook</span></button>
+        <button type="button" class="th-pill cursor-interaction" data-section="community" aria-pressed="false" aria-label="Community"><span>Community</span></button>
+        <button type="button" class="th-pill cursor-interaction" data-section="resume" aria-pressed="false" aria-label="Résumé"><span>Résumé</span></button>
+      </nav>
+      <div class="th-body">
+        <div class="th-visual" aria-label="Drag or scroll to rotate the point cloud">
+          <div class="th-crosshair" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+          <div class="th-visual-footer"><span><i></i><span id="th-shape">PORTRAIT</span></span><span id="th-azimuth">AZ +00° · EL +22°</span></div>
+          <div class="th-tuning" aria-label="Particle controls"><label><span>DENSITY <output id="th-density-out">50%</output></span><input id="th-density" type="range" min="15" max="100" value="50"></label><label><span>DOT SIZE <output id="th-dot-out">1.6</output></span><input id="th-dot" type="range" min=".6" max="2.8" step=".1" value="1.6"></label><label><span>RADIUS <output id="th-radius-out">72</output></span><input id="th-radius" type="range" min="0" max="150" value="72" aria-label="Cursor repulsion radius"></label></div><div class="th-rotate-controls"><button type="button" data-turn="-22" aria-label="Rotate left" class="cursor-interaction">‹</button><button type="button" data-turn="22" aria-label="Rotate right" class="cursor-interaction">›</button></div>
+    <section class="th-shell" hidden="" aria-label="Guest terminal">
+      <div class="th-shell-top"><span><span class="th-status"></span> guest@talhahabib:~</span><button class="cursor-interaction" type="button" aria-label="Close terminal">×</button></div>
+      <div class="th-shell-output" aria-live="polite">Try ls, cat resume, open lab, or help.</div>
+      <form><span id="th-prompt">~ $</span><input aria-label="Command" placeholder="ls" autocomplete="off" spellcheck="false"><button type="submit" class="cursor-interaction">Run ↵</button></form>
+    </section>
+        </div>
+        <article class="th-context" aria-live="polite"><div class="th-content-rail" role="scrollbar" tabindex="0" aria-label="Scroll section content" aria-controls="th-context-scroll" aria-orientation="vertical" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div><div id="th-context-scroll" class="th-context-scroll"><div class="th-context-inner">
+          <div class="th-context-kicker"><span class="th-status"></span><span id="th-category">ABOUT ME</span></div>
+          <h1 id="th-title">Engineer.<br>Architect.</h1>
+          <p id="th-description">Building distributed systems, leading engineering teams, and exploring the questions behind the code.</p>
+          <div id="th-tags" class="th-tags"><span>Systems</span><span>AI</span><span>Leadership</span></div>
+          <button type="button" class="th-more cursor-interaction"><span>Explore profile</span> ↗</button>
+          <div class="th-extra" hidden="">Software architecture, engineering leadership and applied AI. Explore Work or Résumé to learn more.</div>
+        </div></div></article>
+      </div>
+
+    </div>
+    <footer class="th-footer"><span class="th-footer-brand">talhahabib.com</span><span class="th-gesture">HOVER TO EXPLORE <span>·</span> DRAG TO ROTATE</span><span class="th-available"><i></i> Open to work</span></footer>
+  </div>
+</div>
+

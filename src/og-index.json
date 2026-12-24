@@ -1,0 +1,140 @@
+[
+  {
+    "id": "home",
+    "heading": "Engineer. Architect.",
+    "section": "about",
+    "description": "Building difficult software systems, leading engineering teams, and exploring applied AI. Engineering since 2012."
+  },
+  {
+    "id": "about",
+    "heading": "About Talha Habib",
+    "section": "about",
+    "description": "Staff software engineer and hands-on architect. From early programming and industrial integrations to global engineering teams and applied AI."
+  },
+  {
+    "id": "work",
+    "heading": "Systems that scale.",
+    "section": "work",
+    "description": "Product engineering, architecture decisions and measurable outcomes across AI, fintech, travel and cloud systems."
+  },
+  {
+    "id": "lab",
+    "heading": "Build. Break. Learn.",
+    "section": "lab",
+    "description": "Experiments, packages, developer tools and the machinery behind this website."
+  },
+  {
+    "id": "playbook",
+    "heading": "Think in systems.",
+    "section": "playbook",
+    "description": "Engineering decisions, mental models, architecture and practical working methods."
+  },
+  {
+    "id": "community",
+    "heading": "Ideas without borders.",
+    "section": "community",
+    "description": "Field notes, technical conversations and an engineering community in the making."
+  },
+  {
+    "id": "resume",
+    "heading": "Experience. Evidence.",
+    "section": "resume",
+    "description": "Staff software engineer, hands-on architect and engineering leader. Building software since 2012."
+  },
+  {
+    "id": "hire",
+    "heading": "Let’s build.",
+    "section": "hire",
+    "description": "Open to Staff, Principal, Lead, Software Architect and Applied AI engineering opportunities."
+  },
+  {
+    "id": "work-anima",
+    "heading": "Anima — Conversational AI for education",
+    "section": "work",
+    "description": "A static prototype needed to become a functioning multi-tenant education platform with persistent student companions and faculty escalation."
+  },
+  {
+    "id": "work-swipey",
+    "heading": "Swipey — Reliable financial queues",
+    "section": "work",
+    "description": "Modernize an existing fintech Django platform while keeping financial operations reliable."
+  },
+  {
+    "id": "work-grab",
+    "heading": "Grab — AI-assisted incident routing",
+    "section": "work",
+    "description": "Engineering teams faced costly manual discovery of cloud alert context and resource ownership."
+  },
+  {
+    "id": "work-biirdee",
+    "heading": "Biirdee — Travel discovery automation",
+    "section": "work",
+    "description": "Manual travel research made price discovery slow and difficult to scale."
+  },
+  {
+    "id": "work-lighthouse",
+    "heading": "Lighthouse — Property platform and automation",
+    "section": "work",
+    "description": "Build a property discovery and cashback product while handling large volumes of data and media."
+  },
+  {
+    "id": "work-dirayaah",
+    "heading": "Dirayaah — Education platform",
+    "section": "work",
+    "description": "Deliver a web and mobile education platform while improving engineering feedback loops."
+  },
+  {
+    "id": "work-hotel-engine",
+    "heading": "Hotel Engine — Travel integrations",
+    "section": "work",
+    "description": "Coordinate a distributed engineering team and deliver travel integrations."
+  },
+  {
+    "id": "work-jewel-digital",
+    "heading": "Jewel Digital Ventures — Investment workflows",
+    "section": "work",
+    "description": "Implement investment workflows while ensuring financial state changes remain safe under concurrency."
+  },
+  {
+    "id": "work-brickclay",
+    "heading": "Brickclay — Graphics automation",
+    "section": "work",
+    "description": "A two-engineer team sought to accelerate the production of configurable graphic assets."
+  },
+  {
+    "id": "playbook-entity-fifo",
+    "heading": "When FIFO is not enough",
+    "section": "playbook",
+    "description": "Entity-scoped ordering, concurrent groups and idempotent transaction execution."
+  },
+  {
+    "id": "playbook-rag-evaluation",
+    "heading": "RAG is more than vector search",
+    "section": "playbook",
+    "description": "How hybrid retrieval, tool boundaries and evaluation support reliable applied AI."
+  },
+  {
+    "id": "playbook-cloud-cost",
+    "heading": "Cloud cost is an architecture signal",
+    "section": "playbook",
+    "description": "A practical approach to reducing infrastructure waste without trading away reliability."
+  },
+  {
+    "id": "playbook-fast-feedback",
+    "heading": "Shorten the engineering feedback loop",
+    "section": "playbook",
+    "description": "Why reducing build and deploy friction matters beyond saving minutes."
+  },
+  {
+    "id": "playbook-team-building",
+    "heading": "A good engineering team is built",
+    "section": "playbook",
+    "description": "Working methods for collaborative technical delivery."
+  },
+  {
+    "id": "links",
+    "heading": "Links & profiles",
+    "section": "about",
+    "description": "Public profiles, packages, professional portfolio and ways to contact Talha Habib."
+  }
+]

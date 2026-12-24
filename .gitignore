@@ -1,5 +1,4 @@
-*.ai
-*.svg
-.vscode
-.history
-.DS_Store
+dist/
+resume-source/
+__pycache__/
+node_modules/
