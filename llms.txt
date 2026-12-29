@@ -1,8 +1,8 @@
 # Talha Habib
 
-Software engineer, architect and applied AI practitioner.
+> Software engineer, architect and applied AI practitioner.
 
-## Pages
+## Profile and sections
 - [Talha Habib — Software Engineer, Architect & Applied AI](https://talhahabib.com/): Building difficult software systems, leading engineering teams, and exploring applied AI. Engineering since 2012.
 - [ABOUT ME | Talha Habib](https://talhahabib.com/about/): Staff software engineer and hands-on architect. From early programming and industrial integrations to global engineering teams and applied AI.
 - [SELECTED WORK | Talha Habib](https://talhahabib.com/work/): Product engineering, architecture decisions and measurable outcomes across AI, fintech, travel and cloud systems.
@@ -11,6 +11,16 @@ Software engineer, architect and applied AI practitioner.
 - [COMMUNITY | Talha Habib](https://talhahabib.com/community/): Field notes, technical conversations and an engineering community in the making.
 - [RÉSUMÉ | Talha Habib](https://talhahabib.com/resume/): Staff software engineer, hands-on architect and engineering leader. Building software since 2012.
 - [CONTACT | Talha Habib](https://talhahabib.com/hire/): Open to Staff, Principal, Lead, Software Architect and Applied AI engineering opportunities.
+- [Links & profiles | Talha Habib](https://talhahabib.com/links/): Public profiles, packages, professional portfolio and ways to contact Talha Habib.
+
+## Engineering articles
+- [When FIFO is not enough | Talha Habib](https://talhahabib.com/playbook/entity-fifo/): Entity-scoped ordering, concurrent groups and idempotent transaction execution.
+- [RAG is more than vector search | Talha Habib](https://talhahabib.com/playbook/rag-evaluation/): How hybrid retrieval, tool boundaries and evaluation support reliable applied AI.
+- [Cloud cost is an architecture signal | Talha Habib](https://talhahabib.com/playbook/cloud-cost/): A practical approach to reducing infrastructure waste without trading away reliability.
+- [Shorten the engineering feedback loop | Talha Habib](https://talhahabib.com/playbook/fast-feedback/): Why reducing build and deploy friction matters beyond saving minutes.
+- [A good engineering team is built | Talha Habib](https://talhahabib.com/playbook/team-building/): Working methods for collaborative technical delivery.
+
+## Case studies
 - [Anima — Conversational AI for education | Talha Habib](https://talhahabib.com/work/anima/): A static prototype needed to become a functioning multi-tenant education platform with persistent student companions and faculty escalation.
 - [Swipey — Reliable financial queues | Talha Habib](https://talhahabib.com/work/swipey/): Modernize an existing fintech Django platform while keeping financial operations reliable.
 - [Grab — AI-assisted incident routing | Talha Habib](https://talhahabib.com/work/grab/): Engineering teams faced costly manual discovery of cloud alert context and resource ownership.
@@ -20,9 +30,6 @@ Software engineer, architect and applied AI practitioner.
 - [Hotel Engine — Travel integrations | Talha Habib](https://talhahabib.com/work/hotel-engine/): Coordinate a distributed engineering team and deliver travel integrations.
 - [Jewel Digital Ventures — Investment workflows | Talha Habib](https://talhahabib.com/work/jewel-digital/): Implement investment workflows while ensuring financial state changes remain safe under concurrency.
 - [Brickclay — Graphics automation | Talha Habib](https://talhahabib.com/work/brickclay/): A two-engineer team sought to accelerate the production of configurable graphic assets.
-- [When FIFO is not enough | Talha Habib](https://talhahabib.com/playbook/entity-fifo/): Entity-scoped ordering, concurrent groups and idempotent transaction execution.
-- [RAG is more than vector search | Talha Habib](https://talhahabib.com/playbook/rag-evaluation/): How hybrid retrieval, tool boundaries and evaluation support reliable applied AI.
-- [Cloud cost is an architecture signal | Talha Habib](https://talhahabib.com/playbook/cloud-cost/): A practical approach to reducing infrastructure waste without trading away reliability.
-- [Shorten the engineering feedback loop | Talha Habib](https://talhahabib.com/playbook/fast-feedback/): Why reducing build and deploy friction matters beyond saving minutes.
-- [A good engineering team is built | Talha Habib](https://talhahabib.com/playbook/team-building/): Working methods for collaborative technical delivery.
-- [Links & profiles | Talha Habib](https://talhahabib.com/links/): Public profiles, packages, professional portfolio and ways to contact Talha Habib.
+
+## Other pages
+

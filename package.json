@@ -1,1 +1,22 @@
-{"name":"talha-habib-site","private":true,"type":"module","scripts":{"build":"node build.mjs && python3 tools/og.py","preview":"python3 -m http.server 8080 --directory dist","test":"node tools/verify.mjs"}}
+{
+  "name": "talha-habib-site",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "config:check": "node tools/config-check.mjs",
+    "build:pages": "node build.mjs",
+    "build:og": "python3 tools/og.py",
+    "build": "npm run config:check && npm run build:pages && npm run build:og",
+    "preview": "python3 -m http.server 8080 --directory dist",
+    "test": "node tools/verify.mjs && node --test tools/*.test.mjs",
+    "check": "npm run build && npm test",
+    "new:post": "node tools/author.mjs new post",
+    "new:page": "node tools/author.mjs new page",
+    "publish": "node tools/author.mjs publish",
+    "ogp": "python3 tools/og.py",
+    "visitor:dev": "npx --yes wrangler@4 dev --config visitor/wrangler.toml",
+    "visitor:deploy": "npx --yes wrangler@4 deploy --config visitor/wrangler.toml",
+    "release": "npm run check && node tools/stage.mjs",
+    "audit:lighthouse": "npx --yes lighthouse@12 https://talhahabib.com --output=html --output-path=./lighthouse-report.html"
+  }
+}
