@@ -10,3 +10,19 @@ test('rejects other origins, bad paths, opt-out and rate limits',async()=>{const
 test('Discord private webhook with mention suppression',async()=>{let sent;const endpoint='https://discord.com/api/webhooks/123456/test-token';const r=await handle(req(),{...env,NOTIFY_PROVIDER:'discord',DISCORD_WEBHOOK_URL:endpoint},async(url,opt)=>{assert.equal(url,endpoint);sent=JSON.parse(opt.body);return new Response(null,{status:204})});assert.equal(r.status,204);assert.match(sent.content,/entity-fifo/);assert.deepEqual(sent.allowed_mentions,{parse:[]});assert(!sent.content.includes('192.0.2.12'))});
 test('Resend authenticated email',async()=>{let sent;const r=await handle(req(),{...env,NOTIFY_PROVIDER:'resend',RESEND_API_KEY:'test-key',EMAIL_FROM:'alerts@example.com',EMAIL_TO:'me@example.com'},async(url,opt)=>{assert.equal(url,'https://api.resend.com/emails');assert.equal(opt.headers.Authorization,'Bearer test-key');sent=JSON.parse(opt.body);return new Response()});assert.equal(r.status,204);assert.deepEqual(sent.to,['me@example.com']);assert.match(sent.text,/entity-fifo/)});
 test('missing or invalid destination rejected',async()=>{assert.equal((await handle(req(),{...env,NOTIFY_PROVIDER:'discord',DISCORD_WEBHOOK_URL:'https://example.com/hook'},()=>{throw Error('unexpected')})).status,503)});
+
+test('queue accepts visit durably before delivery',async()=>{
+ let queued;
+ const r=await handle(req(),{...env,VISIT_QUEUE:{send:async v=>{queued=v}}},()=>{throw Error('must not send inline')});
+ assert.equal(r.status,202);assert.match(queued.text,/entity-fifo/);assert(!queued.text.includes('192.0.2.'));
+});
+test('queue only acknowledges delivered batches; retries failed deliveries',async()=>{
+ const {consume}=await import('../visitor/worker.mjs');
+ let ack=0,retry=0,calls=0;
+ const messages=['first','second'].map(text=>({body:{text},ack:()=>ack++,retry:()=>retry++}));
+ const discord={...env,NOTIFY_PROVIDER:'discord',DISCORD_WEBHOOK_URL:'https://discord.com/api/webhooks/123/test'};
+ await consume({messages},discord,async(u,o)=>{calls++;assert.match(JSON.parse(o.body).content,/first\n\nsecond/);return new Response(null,{status:429})});
+ assert.equal(retry,2);assert.equal(ack,0);
+ await consume({messages},discord,async()=>new Response(null,{status:204}));
+ assert.equal(ack,2);assert.equal(calls,1);
+});

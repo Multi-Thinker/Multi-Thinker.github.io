@@ -41,7 +41,7 @@ Fingerprinted JS/CSS/portrait files, cached deterministic lossless OG PNG builds
 
 ## SEO and alerts
 Static canonical routes, visible cover images, dimensions/alt text, Article author and publication dates, JSON-LD, sitemap, RSS, robots and optional llms.txt. These support discovery rather than guarantee citation or ranking. Verify production URLs and measured Lighthouse after approval/deploy.
-See visitor/README.md for optional free-plan Cloudflare Worker + private Discord or email (Resend) alerts, with Telegram as an optional legacy provider. Configured for Discord with no IP by default and consent before notification.
+See visitor/README.md for optional free-plan Cloudflare Worker + private Discord or email (Resend) alerts, with Telegram as an optional legacy provider. Configured for Discord: minimal page/country alerts default on, with opt-out, DNT/GPC and durable delivery retries. GA4 remains opt-in.
 
 
 ## Analytics / search onboarding

@@ -307,7 +307,8 @@
   "visitors": {
     "enabled": true,
     "endpoint": "https://talha-visitor-notify.wispy-tree-7bc1.workers.dev/visit",
-    "consentRequired": true,
+    "defaultEnabled": true,
+    "retryDelaysMs": [2000, 10000, 60000],
     "includeIp": false,
     "respectDnt": true,
     "provider": "discord"

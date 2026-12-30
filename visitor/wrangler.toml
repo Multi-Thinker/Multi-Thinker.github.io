@@ -11,8 +11,21 @@ NOTIFY_PROVIDER = "discord"
 [[ratelimits]]
 name = "VISIT_LIMIT"
 namespace_id = "1001"
-simple = { limit = 2, period = 60 }
+simple = { limit = 15, period = 60 }
 [[ratelimits]]
 name = "GLOBAL_LIMIT"
 namespace_id = "1002"
-simple = { limit = 20, period = 60 }
+simple = { limit = 60, period = 60 }
+
+[[queues.producers]]
+binding = "VISIT_QUEUE"
+queue = "talha-visitor-events"
+
+[[queues.consumers]]
+queue = "talha-visitor-events"
+max_batch_size = 10
+max_batch_timeout = 5
+max_retries = 100
+retry_delay = 60
+max_concurrency = 1
+dead_letter_queue = "talha-visitor-dead-letter"

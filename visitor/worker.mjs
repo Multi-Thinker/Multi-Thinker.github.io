@@ -31,9 +31,40 @@ export async function handle(request,env,send=fetch){
  const ip=request.headers.get('CF-Connecting-IP')||'unknown';
  const userKey=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(ip))),x=>x.toString(16).padStart(2,'0')).join('');
  const [per,global]=await Promise.all([env.VISIT_LIMIT.limit({key:userKey}),env.GLOBAL_LIMIT.limit({key:'visits'})]);if(!per.success||!global.success)return response(429);
- const cf=request.cf||{},location=[clean(cf.country),clean(cf.region),clean(cf.city)].filter(x=>x!=='Unknown').join(' · ')||'Unknown';
+ const cf=request.cf||{},location=clean(cf.country, 2);
  const mode=env.IP_MODE==='full'&&body.allowIp===true?'full':env.IP_MODE==='masked'&&body.allowIp===true?'masked':'off';
- const text=['talhahabib.com — visit',body.path,'Approximate network location: '+location,mode==='off'?'':('IP: '+(mode==='full'?clean(ip):maskIp(ip))),new Date().toISOString()].filter(Boolean).join('\n');
- try{const [url,auth,payload]=destination(env,text);const delivered=await send(url,{method:'POST',headers:{'Content-Type':'application/json',...auth},body:JSON.stringify(payload)});return response(delivered.ok?204:502)}catch{return response(502)}
+ const text=['talhahabib.com — visit',body.path,'Approximate country: '+location,mode==='off'?'':('IP: '+(mode==='full'?clean(ip):maskIp(ip))),new Date().toISOString()].filter(Boolean).join('\n');
+ try{
+  if(env.VISIT_QUEUE){await env.VISIT_QUEUE.send({text});return response(202)}
+  const delivered=await deliver(env,text,send);
+  return response(delivered.ok?204:502)
+ }catch{return response(502)}
 }
-export default {fetch(request,env){return handle(request,env)}};
+async function deliver(env,text,send){
+ const [url,auth,payload]=destination(env,text);
+ return send(url,{method:'POST',headers:{'Content-Type':'application/json',...auth},body:JSON.stringify(payload)});
+}
+export async function consume(batch,env,send=fetch){
+ // Group small batches into one Discord message, preserving every visit.
+ const messages=batch.messages;
+ const max=1800;
+ let group=[],length=0;
+ async function flush(){
+  if(!group.length)return;
+  try{
+   const result=await deliver(env,group.map(m=>m.body.text).join('\n\n'),send);
+   if(result.ok){for(const m of group)m.ack()}
+   else{
+    const delay=result.status===429?Math.max(5,Math.ceil(Number(result.headers.get('Retry-After'))||30)):60;
+    for(const m of group)m.retry({delaySeconds:Math.min(delay,3600)});
+   }
+  }catch{for(const m of group)m.retry({delaySeconds:60})}
+  group=[];length=0;
+ }
+ for(const m of messages){
+  if(length+m.body.text.length+2>max)await flush();
+  group.push(m);length+=m.body.text.length+2;
+ }
+ await flush();
+}
+export default {fetch(request,env){return handle(request,env)},queue(batch,env){return consume(batch,env)}};

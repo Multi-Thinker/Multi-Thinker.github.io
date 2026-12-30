@@ -10,7 +10,8 @@ assert(a.maxFps<=120&&a.maxDpr<=4&&a.radar.rings>=1&&a.radar.rings<=12&&a.networ
 for(const key of ['density','dot','radius']){const p=a.particles[key];assert(p.min<=p.default&&p.default<=p.max,key)}
 assert(l.smallPhone<l.compact&&l.compact<l.mobileMax&&l.mobileMax<l.tabletMax&&l.tabletMax<l.largeMin&&l.largeMin<l.ultraMin);
 assert(['discord','resend','telegram'].includes(v.provider),'Unknown visitor provider');
-assert(v.enabled===false||/^https:\/\//.test(v.endpoint),'Visitor endpoint must be HTTPS');assert(!v.includeIp||v.consentRequired,'IP alerts require consent');
+assert(v.enabled===false||/^https:\/\//.test(v.endpoint),'Visitor endpoint must be HTTPS');assert(!v.includeIp||!v.defaultEnabled,'IP alerts require explicit consent');
+assert(Array.isArray(v.retryDelaysMs)&&v.retryDelaysMs.every(x=>Number.isFinite(x)&&x>0),'Invalid visitor retry delays');
 assert(!config.analytics.enabled||/^G-[A-Z0-9]+$/.test(config.analytics.measurementId),'Invalid GA4 measurement ID');
 assert(Number.isFinite(config.analytics.articleEngagementSeconds)&&config.analytics.articleEngagementSeconds>0);
 for(const token of Object.values(config.searchVerification))assert(!token||/^[A-Za-z0-9_-]+$/.test(token),'Invalid search verification token');
